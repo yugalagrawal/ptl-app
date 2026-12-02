@@ -520,7 +520,7 @@ export function startPickup(id) {
 // reserved here too, since packagesCount first becomes known here) and the
 // pickup moves on to Print Labels — not straight to scanning, since no pack
 // IDs exist yet.
-export function saveFieldDetails(id, { consignee, actualWeightKg, volumetricWeightKg, packagesCount }) {
+export function saveFieldDetails(id, { consignee, actualWeightKg, volumetricWeightKg, packagesCount, docketNumber, docket }) {
   const p = getPickup(id)
   if (!p) return null
   p.consignee = consignee
@@ -528,7 +528,9 @@ export function saveFieldDetails(id, { consignee, actualWeightKg, volumetricWeig
   p.volumetricWeightKg = Number(volumetricWeightKg) || 0
   p.packagesCount = Number(packagesCount) || 0
   p.awbFamily = p.awbFamily ?? nextAwbFamily()
-  p.docketNumber = buildAwb(p.awbFamily, DOCKET_SUFFIX)
+  // Create Docket supplies the mode-based 10-digit docket number and the full docket; fall back to the old AWB-style number.
+  p.docketNumber = docketNumber ?? buildAwb(p.awbFamily, DOCKET_SUFFIX)
+  p.docket = docket ?? null
   p.status = PICKUP_STATUS.LABEL_PENDING
   return p
 }

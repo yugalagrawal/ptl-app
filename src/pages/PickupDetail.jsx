@@ -83,7 +83,7 @@ export default function PickupDetail() {
             <SectionTitle title="Captured on site" subtitle="Details recorded at the pickup location" />
             <Card className="divide-y divide-slate-100 px-4">
               <Field label="Consignee" value={pickup.consignee?.company} />
-              <Field label="Contact" value={`${pickup.consignee?.name} · ${pickup.consignee?.phone}`} />
+              {pickup.consignee?.phone && <Field label="Contact" value={`${pickup.consignee?.name} · ${pickup.consignee?.phone}`} />}
               <Field label="Actual weight" value={`${pickup.actualWeightKg} kg`} />
               <Field label="Volumetric weight" value={`${pickup.volumetricWeightKg} kg`} />
               <Field label="Packages" value={pickup.packagesCount} />
